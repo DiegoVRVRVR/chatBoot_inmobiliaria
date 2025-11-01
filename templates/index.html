@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Inmobiliaria Virtual</title>
+    
+    <!-- Enlace a CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="bot-avatar">🏠</div>
+            <div class="header-info">
+                <h1>Inmobiliaria Virtual</h1>
+                <p><span class="status-indicator"></span>Asistente en línea</p>
+            </div>
+            <button class="menu-button" id="menuButton" title="Mostrar opciones de navegación">☰</button>
+        </div>
+
+        <!-- Mensajes -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <h2>¡Bienvenido! 👋</h2>
+                <p>Soy tu asistente virtual de arrendamiento. ¿En qué puedo ayudarte?</p>
+                <div class="quick-actions">
+                    <div class="quick-action" onclick="sendQuickMessage('Hola')">👋 Saludar</div>
+                    <div class="quick-action" onclick="sendQuickMessage('Ver propiedades disponibles')">🏠 Ver Propiedades</div>
+                    <div class="quick-action" onclick="sendQuickMessage('¿Cuáles son los requisitos?')">📋 Requisitos</div>
+                    <div class="quick-action" onclick="sendQuickMessage('Información de contacto')">📞 Contacto</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input de mensaje -->
+        <div class="chat-input-area">
+            <input 
+                type="text" 
+                class="chat-input" 
+                id="messageInput" 
+                placeholder="Escribe tu mensaje..."
+                autocomplete="off"
+            >
+            <button class="send-button" id="sendButton">
+                ➤
+            </button>
+        </div>
+    </div>
+
+    <!-- Enlace a JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
